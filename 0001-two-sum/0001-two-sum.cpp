@@ -1,42 +1,19 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-
-        /* -------using sorting ----------
-
-
-        vector<pair<int,int>> ans;
-        for(int i=0;i<nums.size();i++){
-            ans.push_back({nums[i],i});
-        }
-        sort(ans.begin(),ans.end());
-
-        int i=0;
-        int j= nums.size()-1;
-        while(i<j){
-            if(ans[i].first + ans[j].first == target){
-                return {ans[i].second, ans[j].second};
-            }
-
-            else if(ans[i].first + ans[j].first < target){
-                i++;
-            }
-            else j--;
-        }
-        return {-1,-1};  */
-
-        // using hashmap------
-
-        unordered_map<int,int> mpp;
-        for(int i=0;i<nums.size();i++){
-
-            int rem = target - nums[i];
-
-            if(mpp.find(rem)!=mpp.end()){
-                return {mpp[rem], i};
-            }
-            mpp[nums[i]] = i;
-        }
-        return {};
+       vector<pair<int,int>> arr;
+       int n = nums.size();
+       for(int i=0;i<n;i++){
+        arr.push_back({nums[i],i});
+       }
+       sort(arr.begin(), arr.end());
+       int i=0 , j=n-1;
+       while(i<j){
+        int sum = arr[i].first + arr[j].first;
+        if(sum==target) return {arr[i].second,arr[j].second };
+        else if(sum>target) j--;
+        else i++;
+       }
+       return {-1,-1};
     }
 };
